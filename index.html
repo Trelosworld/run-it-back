@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laghi's House — Editorial Food & Lifestyle Photography</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-bg: #0f0f0f;
+            --secondary-bg: #141414;
+            --text-light: #f2f2f2;
+            --text-muted: #a0a0a0;
+            --accent-copper: #c9a881;
+            --accent-copper-dim: #8b7355;
+            --sidebar-width: 280px;
+            --gutter: 20px;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, sans-serif;
+            background: var(--primary-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Fixed Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--secondary-bg);
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            border-right: 1px solid rgba(242, 242, 242, 0.08);
+        }
+
+        .logo {
+            margin-bottom: 60px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-copper);
+            border-radius: 50%;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 400;
+            color: var(--primary-bg);
+        }
+
+        .brand-name {
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-light);
+        }
+
+        /* Navigation */
+        nav {
+            flex: 1;
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav li {
+            margin-bottom: 24px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 300;
+            transition: color 0.3s ease;
+            position: relative;
+            display: inline-block;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--text-light);
+        }
+
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--accent-copper);
+        }
+
+        .cta-link {
+            color: var(--accent-copper) !important;
+            font-weight: 400;
+        }
+
+        .cta-link:hover {
+            color: var(--text-light) !important;
+        }
+
+        /* Language Selector */
+        .language-selector {
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .language-selector select {
+            background: transparent;
+            border: 1px solid rgba(242, 242, 242, 0.15);
+            color: var(--text-light);
+            padding: 8px 12px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            outline: none;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+            width: 100%;
+            transition: border-color 0.3s ease;
+        }
+
+        .language-selector select:hover {
+            border-color: var(--accent-copper);
+        }
+
+        /* Sidebar Footer */
+        .sidebar-footer {
+            border-top: 1px solid rgba(242, 242, 242, 0.08);
+            padding-top: 30px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .social-icons a {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+            font-size: 16px;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent-copper);
+        }
+
+        .contact-info {
+            margin-bottom: 20px;
+        }
+
+        .contact-info a {
+            display: block;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 12px;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            color: var(--text-light);
+        }
+
+        .copyright {
+            font-size: 10px;
+            color: rgba(242, 242, 242, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 60px;
+            min-height: 100vh;
+        }
+
+        /* Masonry Grid */
+        .gallery-grid {
+            column-count: 3;
+            column-gap: var(--gutter);
+        }
+
+        .gallery-item {
+            break-inside: avoid;
+            margin-bottom: var(--gutter);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .gallery-item:nth-child(1) { animation-delay: 0.1s; }
+        .gallery-item:nth-child(2) { animation-delay: 0.2s; }
+        .gallery-item:nth-child(3) { animation-delay: 0.3s; }
+        .gallery-item:nth-child(4) { animation-delay: 0.4s; }
+        .gallery-item:nth-child(5) { animation-delay: 0.5s; }
+        .gallery-item:nth-child(6) { animation-delay: 0.6s; }
+        .gallery-item:nth-child(7) { animation-delay: 0.7s; }
+
+        .gallery-item img {
+            width: 100%;
+            display: block;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.04);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: var(--text-light);
+            font-size: 40px;
+            cursor: pointer;
+            z-index: 1001;
+            transition: color 0.3s ease;
+            font-weight: 200;
+            line-height: 1;
+        }
+
+        .lightbox-close:hover {
+            color: var(--accent-copper);
+        }
+
+        /* Mobile Styles */
+        .mobile-menu-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            background: var(--secondary-bg);
+            border: 1px solid rgba(242, 242, 242, 0.15);
+            color: var(--text-light);
+            padding: 12px 16px;
+            cursor: pointer;
+            font-size: 20px;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 1024px) {
+            .gallery-grid {
+                column-count: 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --sidebar-width: 0;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 100px 30px 40px;
+            }
+
+            .gallery-grid {
+                column-count: 1;
+            }
+
+            .lightbox-close {
+                top: 20px;
+                right: 20px;
+                font-size: 30px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--primary-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-copper-dim);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-copper);
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
+
+    <!-- Fixed Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <div class="logo-icon">L</div>
+            <div class="brand-name">Laghi's House</div>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#" class="active">Portfolio</a></li>
+                <li><a href="#">Clients</a></li>
+                <li><a href="#" class="cta-link">Work with me!</a></li>
+            </ul>
+
+            <div class="language-selector">
+                <select>
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                    <option value="it">Italiano</option>
+                </select>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="social-icons">
+                <a href="#" aria-label="Instagram">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+                <a href="#" aria-label="Pinterest">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M8 12c0-3 2-5 5-5 2.5 0 4 1.5 4 4 0 2-1 3.5-2.5 3.5-1 0-1.5-.5-1.5-1.5 0-1.5.5-3 .5-4 0-.5-.5-1-1-1-1 0-2 1-2 3v1"></path>
+                    </svg>
+                </a>
+                <a href="#" aria-label="Facebook">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="contact-info">
+                <a href="mailto:glaghigolden1@gmail.com">glaghigolden1@gmail.com</a>
+                <a href="tel:+2349066300282">+234 90 66300 282</a>
+            </div>
+
+            <div class="copyright">
+                © 2026 Laghi's House
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="gallery-grid" id="gallery">
+            <!-- Gallery items will be generated by JavaScript -->
+        </div>
+    </main>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <span class="lightbox-close" onclick="closeLightbox(event)">×</span>
+        <div class="lightbox-content">
+            <img src="" alt="" id="lightbox-img">
+        </div>
+    </div>
+
+    <script>
+        // Gallery images data with dramatic, cinematic descriptions for AI generation
+        const galleryImages = [
+            {
+                prompt: "Dark cinematic close-up of a juicy beef patty sizzling on a charcoal grill with dramatic flames and smoke, low-key lighting, deep shadows, dramatic highlights on the meat texture, editorial food photography, matte finish, dark slate background",
+                height: "medium"
+            },
+            {
+                prompt: "Moody editorial photograph of a professional chef in a dark kitchen intensely focused on plating a dish, dramatic side lighting, deep shadows, charcoal walls, intimate candid moment, cinematic food photography",
+                height: "tall"
+            },
+            {
+                prompt: "Dark cinematic shot of an elaborate chocolate cake with glossy ganache dripping down the sides, dramatic directional lighting, deep black background, soft highlights, editorial dessert photography, luxurious and moody atmosphere",
+                height: "medium"
+            },
+            {
+                prompt: "Intimate editorial photograph of hands kneading bread dough on a dark wooden surface, flour dust caught in dramatic side lighting, deep shadows, moody atmosphere, close-up food preparation moment, cinematic still life",
+                height: "medium"
+            },
+            {
+                prompt: "Dark moody photograph of fresh vegetables and herbs arranged on a black slate surface, dramatic overhead lighting, deep shadows, editorial food styling, matte finish, charcoal tones",
+                height: "tall"
+            },
+            {
+                prompt: "Cinematic close-up of coffee being poured into a ceramic cup, steam rising, dramatic side lighting, dark background, reflections on liquid surface, editorial beverage photography, intimate morning moment",
+                height: "medium"
+            },
+            {
+                prompt: "Low-key photograph of a dessert plate with artistic plating, sauce drizzle, dramatic spotlight from above, nearly black background, fine dining editorial photography, luxurious and minimal",
+                height: "wide"
+            }
+        ];
+
+        // Generate gallery using placeholder images with dark aesthetic
+        const gallery = document.getElementById('gallery');
+        
+        galleryImages.forEach((img, index) => {
+            const item = document.createElement('div');
+            item.className = 'gallery-item';
+            
+            // Create dark placeholder with proper aspect ratios
+            const aspectRatios = {
+                'tall': '2/3',
+                'medium': '3/4',
+                'wide': '16/9'
+            };
+            
+            const ratio = aspectRatios[img.height] || '1/1';
+            
+            // Using dark, moody placeholder images
+            const width = img.height === 'wide' ? 600 : 400;
+            const height = img.height === 'tall' ? 600 : img.height === 'wide' ? 338 : 500;
+            
+            item.innerHTML = `<img src="https://images.unsplash.com/photo-${getUnsplashId(index)}?w=${width}&h=${height}&fit=crop&q=80" alt="${img.prompt}" loading="lazy">`;
+            item.onclick = () => openLightbox(item.querySelector('img').src);
+            
+            gallery.appendChild(item);
+        });
+
+        // Map of curated dark, cinematic food/lifestyle images from Unsplash
+        function getUnsplashId(index) {
+            const ids = [
+                '1432139509613-5c4255815697', // Grilled meat/BBQ
+                '1600565193348-f74bd3c7ccdf', // Chef cooking
+                '1606890737304-57a1ca8a5b62', // Chocolate dessert
+                '1509440159596-0249088772ff', // Bread making
+                '1490818387583-1baba5e638af', // Dark food ingredients
+                '1509042239860-f550ce710b93', // Coffee
+                '1414235077428-338989a2e8c0'  // Fine dining plating
+            ];
+            return ids[index] || ids[0];
+        }
+
+        // Lightbox functions
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox(event) {
+            if (event.target.id === 'lightbox' || event.target.className === 'lightbox-close') {
+                const lightbox = document.getElementById('lightbox');
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            
+            if (window.innerWidth <= 768 && 
+                sidebar.classList.contains('active') && 
+                !sidebar.contains(e.target) && 
+                !toggle.contains(e.target)) {
+                sidebar.classList.remove('active');
+            }
+        });
+
+        // ESC key to close lightbox
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const lightbox = document.getElementById('lightbox');
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+    </script>
+</body>
+</html>
